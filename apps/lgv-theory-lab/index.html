@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LGV Theory Lab — Wander Media</title>
+<meta name="theme-color" content="#090d16">
+<meta name="description" content="Practise lorry walkaround checks in Great Britain and load security with short English-language quizzes.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="LGV Theory">
+<style>
+  :root{
+    --bg:#F4F6F8; --surface:#FFFFFF; --surface2:#EDF1F4; --ink:#0F172A; --muted:#5B6675;
+    --border:#DCE3EA; --accent:#0E7C66; --accent-strong:#0A5F4F; --accent-soft:#E3F2EE;
+    --amber:#B45309; --amber-soft:#FDF3E3; --amber-border:#F0D9B5;
+    --red:#C0392B; --red-soft:#FBEAE8; --green:#15803D; --green-soft:#E8F5EC;
+    --font:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+
+  .topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:flex;
+    align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.03em}
+  .lang-btn{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:7px 12px;
+    font-weight:700;font-size:12px;color:var(--ink);cursor:pointer;min-height:36px;max-width:110px}
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+  [dir="rtl"] .explain,[dir="rtl"] .legal{direction:rtl}
+
+  main{max-width:560px;margin:0 auto;padding:16px 16px 104px}
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.screen.active{animation:none}}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+  .card h1,.card h2,.card h3{margin:0 0 8px}
+  .card h1{font-size:22px;letter-spacing:-.01em}
+  .card h2{font-size:18px}
+  .card h3{font-size:15px}
+  .center{text-align:center}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0}
+  .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 8px}
+  .legal{background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:12px;padding:12px;
+    font-size:12.5px;color:#7A4A09;line-height:1.5}
+
+  .btn{display:block;width:100%;padding:14px 16px;border-radius:12px;border:1px solid transparent;
+    font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-align:center}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-strong)}
+  .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-sm{width:auto;padding:10px 14px;font-size:13px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn:disabled:hover{border-color:var(--border);color:var(--ink)}
+  .btn-row{display:flex;gap:10px;margin-top:12px}
+  .btn-row .btn{flex:1}
+  .linkbtn{background:none;border:0;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px}
+  .linkbtn:hover{text-decoration:underline}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .stat{background:var(--surface2);border-radius:12px;padding:12px 8px;text-align:center}
+  .stat .num{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+  .chip{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--accent-soft);
+    color:var(--accent-strong);font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .chip.alt{background:var(--surface2);color:var(--muted)}
+  .hero-top{display:flex;gap:8px;margin-bottom:10px}
+
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
+    font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+  .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  .test-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .progress{height:6px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:8px 0 12px}
+  .progress>span{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+  .qmeta{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+  .timer.low{color:var(--red)}
+  .diff{font-size:11px;color:var(--accent);opacity:.8;letter-spacing:.14em;margin-bottom:8px}
+  .stem{font-size:19px;line-height:1.35;margin:0 0 16px;letter-spacing:-.01em}
+
+  .option{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px;
+    border:1px solid var(--border);border-radius:12px;background:var(--surface);margin-bottom:10px;
+    font:inherit;font-size:14.5px;cursor:pointer;line-height:1.4}
+  .option:hover{border-color:var(--accent)}
+  .option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .option .key{flex:0 0 28px;height:28px;border-radius:8px;background:var(--surface2);display:flex;
+    align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .option.correct{border-color:var(--green);background:var(--green-soft)}
+  .option.correct .key{background:var(--green);color:#fff}
+  .option.wrong{border-color:var(--red);background:var(--red-soft)}
+  .option.wrong .key{background:var(--red);color:#fff}
+  .option.disabled{cursor:default}
+  .option.disabled:hover{border-color:var(--border)}
+  .option.correct.disabled:hover{border-color:var(--green)}
+  .option.wrong.disabled:hover{border-color:var(--red)}
+
+  .explain{margin-top:6px;border-top:1px solid var(--border);padding-top:14px}
+  .expl-head{font-weight:700;margin-bottom:6px}
+  .expl-head.ok{color:var(--green)}
+  .expl-head.bad{color:var(--red)}
+  .explain p{margin:8px 0;font-size:14px}
+  .explain .btn{margin-top:10px}
+
+  .score-ring{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:6px auto 12px}
+  .score-ring .inner{width:118px;height:118px;border-radius:50%;background:var(--surface);display:flex;
+    flex-direction:column;align-items:center;justify-content:center}
+  .score-num{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .score-lbl{font-size:11.5px;color:var(--muted)}
+
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:13px}
+  .bar-row .bar-name{flex:0 0 132px;color:var(--ink)}
+  .bar{flex:1;height:8px;background:var(--surface2);border-radius:999px;overflow:hidden}
+  .bar>span{display:block;height:100%;background:var(--accent)}
+  .bar-row .bar-val{flex:0 0 44px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .review-item{border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+  .review-item.ok{border-left:3px solid var(--green)}
+  .review-item.bad{border-left:3px solid var(--red)}
+  .review-q{font-weight:600;font-size:14px;margin-bottom:6px}
+  .review-line{font-size:13px;color:var(--muted);margin:2px 0}
+  .review-item.bad .review-line:first-of-type{color:var(--red)}
+  .review-why{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+  .topic{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .topic-name{font-weight:600;font-size:14.5px}
+  .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+  canvas{width:100%;border-radius:12px;background:#C9D8E2;display:block;touch-action:manipulation}
+  .haz-result{margin-top:12px}
+  .haz-score{font-size:20px;font-weight:800}
+  .haz-msg{font-size:14px;color:var(--muted);margin-top:4px}
+  .haz-timeline{position:relative;height:10px;background:var(--surface2);border-radius:999px;margin-top:12px;overflow:visible}
+  .haz-window{position:absolute;top:0;bottom:0;left:25%;width:31.25%;background:#F0D9B5;border-radius:999px}
+  .haz-click{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red);border-radius:2px}
+  .haz-timeline-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:5px}
+
+  pre{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:10px;overflow:auto;font-size:11px;
+    font-family:var(--mono);line-height:1.5;max-width:100%}
+
+  .bottomnav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);
+    display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+  .bottomnav button{flex:1;background:none;border:0;padding:9px 4px 10px;font:inherit;font-size:11px;
+    color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+  .bottomnav button.active{color:var(--accent)}
+  .bottomnav svg{width:22px;height:22px}
+
+  .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,10px);background:var(--ink);color:#fff;
+    padding:11px 16px;border-radius:10px;font-size:13.5px;opacity:0;transition:opacity .18s,transform .18s;
+    z-index:50;max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<link rel="stylesheet" href="wm.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">WM</span><span class="brand-text"><span class="brand-over">Wander Media</span><span id="brandName">LGV Theory Lab</span></span></div>
+</header>
+
+<main>
+  <section class="screen active" id="screen-home"><div id="homeWrap"></div></section>
+  <section class="screen" id="screen-setup"><div id="setupWrap"></div></section>
+  <section class="screen" id="screen-test"><div id="testWrap"></div></section>
+  <section class="screen" id="screen-results"><div id="resultsWrap"></div></section>
+  <section class="screen" id="screen-topics"><div id="topicsWrap"></div></section>
+</main>
+
+<nav class="bottomnav">
+  <button data-action="nav-home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    <span data-nav="home">Home</span>
+  </button>
+  <button data-action="nav-setup">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <span data-nav="setup">Practice quiz</span>
+  </button>
+  <button data-action="nav-topics">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span data-nav="topics">Topics</span>
+  </button>
+</nav>
+
+<noscript><p style="padding:16px">This prototype needs JavaScript.</p></noscript>
+
+<script src="bank.js"></script>
+<script>
+(function(){
+"use strict";
+
+var LS_PROG="hgv_foundations_progress_v1";
+var BANK_DEFAULT=(window.HGV_BANK||[]).slice();
+/* 100 questions x 69s = 6900s = 115:00, the real GB multiple-choice allowance */
+var SECONDS_PER_QUESTION=69;
+var CATS=window.HGV_CATS||{};
+
+var I18N={
+  en:{
+    app_name:"LGV Theory Lab",
+    home_sub:"English practice for lorry walkaround checks and load security in Great Britain",
+    questions:"questions", best_score:"Best score", accuracy:"Accuracy", answered:"Answered",
+    start_mock:"Start practice quiz", practice_topics:"Practice by topic", hazard_demo:"Hazard perception demo",
+    hazard:"Hazard",
+    mock_setup:"Practice quiz setup", choose_length:"Number of questions", length_all:"All questions",
+    real_test:"real test",
+    choose_topic:"Topic", all_topics:"All topics", timer_label:"Timer",
+    timer_on:"On (test conditions)", timer_off:"Off", start:"Start", pass_mark:"Pass mark",
+    question_word:"Question", of_word:"of", flag:"Flag", unflag:"Unflag", next:"Next", finish:"Finish",
+    correct_word:"Correct", incorrect_word:"Incorrect", why_label:"Why", reference_label:"Reference",
+    results:"Results", passed:"Passed", not_passed:"Not passed", correct_label:"Correct",
+    time_used:"Time used", review_answers:"Review answers", try_again:"Try again", home:"Home",
+    topics:"Topics", category:"Category", practice:"Practice", bank:"Bank",
+    export:"Export bank", import:"Import bank", reset:"Reset progress",
+    own_questions:"Own questions",
+    own_questions_note:"Questions compiled from our own material and imported third-party batches, written against the Highway Code (Open Government Licence) and DVSA LGV syllabus topics.",
+    not_dvsa:"Independent practice from Wander Media. No affiliation with the DVSA.",
+    hazard_title:"Hazard perception",
+    hazard_how:"Our own CGI clip. Press Flag (or tap the clip) the moment you see a developing hazard.",
+    hazard_window:"Hazard window",
+    hazsim_title:"83-clip Part 1b simulator",
+    hazsim_note:"A full hazard-perception trainer: 83 original animated cab clips, 19-clip exam sets, scoring bands and anti-spam.",
+    hazsim_btn:"Open the 83-clip simulator",
+    start_clip:"Start clip", replay:"Replay", own_clip:"Own clip — not DVSA material.",
+    score_label:"Score", too_early:"Too early — you clicked before the hazard developed.",
+    excellent:"Excellent — you spotted it early.", good:"Good — you spotted it.",
+    late:"Late — scan earlier next time.", missed:"Missed — the hazard developed and you did not respond.",
+    no_response:"No response — the clip ended.", elapsed:"Elapsed", remaining:"Remaining",
+    no_timer:"No timer", mock_test:"Practice quiz", back:"Back", exit_test:"Exit test",
+    confirm_exit:"Leave this test? Your answers will be lost.",
+    never:"—", bank_count:"Questions in bank", bank_schema:"Question schema",
+    bank_import_note:"Import a JSON array in the same schema to replace the built-in bank. Export first to see the format.",
+    progress_reset_done:"Progress cleared.", bank_imported:"Bank imported.",
+    bank_import_bad:"Import failed: invalid file.", restore_bank:"Restore built-in bank", bank_restored:"Built-in bank restored.", privacy_policy:"Privacy Policy", review_yours:"You", review_correct:"Correct answer",
+    difficulty:"Difficulty", cat_all:"All", start_topic:"Each topic runs a 10-question practice set.",
+    no_questions:"No questions in this topic yet.", tr_draft:"Turkish translations are draft.",
+    install_btn:"Install on your phone",
+    install_note:"To install: open this page in your phone's browser, then use \"Add to Home Screen\"."
+  },
+  tr:{
+    app_name:"LGV Teori Lab",
+    home_sub:"Kendi bankalı prototip • Sürücü CPC 1a formatı",
+    questions:"soru", best_score:"En iyi puan", accuracy:"Doğruluk", answered:"Yanıtlanan",
+    start_mock:"Deneme sınavı başlat", practice_topics:"Konuya göre çalış", hazard_demo:"Tehlike algısı demosu",
+    hazard:"Tehlike",
+    mock_setup:"Deneme sınavı ayarları", choose_length:"Soru sayısı", length_all:"Tüm sorular",
+    real_test:"gerçek sınav",
+    choose_topic:"Konu", all_topics:"Tüm konular", timer_label:"Zamanlayıcı",
+    timer_on:"Açık (sınav koşulları)", timer_off:"Kapalı", start:"Başlat", pass_mark:"Geçme notu",
+    question_word:"Soru", of_word:"/", flag:"İşaretle", unflag:"İşareti kaldır", next:"Sonraki", finish:"Bitir",
+    correct_word:"Doğru", incorrect_word:"Yanlış", why_label:"Neden", reference_label:"Kaynak",
+    results:"Sonuçlar", passed:"Geçti", not_passed:"Geçemedi", correct_label:"Doğru",
+    time_used:"Geçen süre", review_answers:"Yanıtları incele", try_again:"Tekrar dene", home:"Ana sayfa",
+    topics:"Konular", category:"Kategori", practice:"Çalış", bank:"Banka",
+    export:"Bankayı dışa aktar", import:"Bankayı içe aktar", reset:"İlerlemeyi sıfırla",
+    own_questions:"Kendi sorularımız",
+    own_questions_note:"Kendi materyalimizden ve içe aktarılan üçüncü taraf batch'lerden derlenen, Yol Kanunu'na (OGL) ve DVSA LGV müfredat konularına göre yazılmış sorular.",
+    not_dvsa:"Bağımsız prototip. DVSA ile bağlantılı, onaylı veya desteklenmiş değildir. Bu, DVSA revizyon soru bankası değildir ve canlı sınav sorularını içermez. Soru içeriği kendi ve üçüncü taraf kaynaklardan derlenmiştir — yayınlamadan önce haklarınızı doğrulayın.",
+    hazard_title:"Tehlike algısı",
+    hazard_how:"Kendi CGI klibimiz. Gelişen bir tehlike gördüğünüzde İşaretle düğmesine basın (veya klibe dokunun).",
+    hazard_window:"Tehlike aralığı",
+    hazsim_title:"83 klib'lik 1b simülatörü",
+    hazsim_note:"Tam tehlike algısı antrenmanı: 83 özgün animasyonlu kabin klibi, 19 klip sınav setleri, puan bandları ve spam koruması.",
+    hazsim_btn:"83 klip simülatörünü aç",
+    start_clip:"Klibi başlat", replay:"Tekrar oynat", own_clip:"Kendi klibimiz — DVSA materyali değil.",
+    score_label:"Puan", too_early:"Çok erken — tehlike gelişmeden önce tıkladınız.",
+    excellent:"Mükemmel — erken fark ettiniz.", good:"İyi — fark ettiniz.",
+    late:"Geç — bir sonrakinde daha erken tarayın.", missed:"Kaçırdınız — tehlike gelişti ve yanıt vermediniz.",
+    no_response:"Yanıt yok — klip bitti.", elapsed:"Geçen", remaining:"Kalan",
+    no_timer:"Zamanlayıcı yok", mock_test:"Deneme sınavı", back:"Geri", exit_test:"Testten çık",
+    confirm_exit:"Bu testten çıkılsın mı? Yanıtlarınız silinecek.",
+    never:"—", bank_count:"Bankadaki soru", bank_schema:"Soru şeması",
+    bank_import_note:"Yerleşik bankayı değiştirmek için aynı şemada bir JSON dizisi içe aktarın. Formatı görmek için önce dışa aktarın.",
+    progress_reset_done:"İlerleme temizlendi.", bank_imported:"Banka içe aktarıldı.",
+    bank_import_bad:"İçe aktarma başarısız: geçersiz dosya.", restore_bank:"Yerleşik bankayı geri yükle", bank_restored:"Yerleşik banka geri yüklendi.", privacy_policy:"Gizlilik Politikası", review_yours:"Siz", review_correct:"Doğru yanıt",
+    difficulty:"Zorluk", cat_all:"Tümü", start_topic:"Her konu 10 soruluk bir çalışma seti çalıştırır.",
+    no_questions:"Bu konuda henüz soru yok.", tr_draft:"Türkçe çeviriler taslaktır.",
+    install_btn:"Telefonuna yükle",
+    install_note:"Yüklemek için: bu sayfayı telefonun tarayıcısında aç ve \"Ana ekrana ekle\" seçeneğini kullan."
+  },
+  pl: {
+    "app_name": "LGV Theory Lab",
+    "home_sub": "Własna baza • format CPC kierowcy, część 1a",
+    "questions": "pytania",
+    "best_score": "Najlepszy wynik",
+    "accuracy": "Celność",
+    "answered": "Odpowiedziano",
+    "start_mock": "Rozpocznij test próbny",
+    "practice_topics": "Ćwicz według tematu",
+    "hazard_demo": "Demo percepcji zagrożeń",
+    "hazard": "Zagrożenie",
+    "mock_setup": "Ustawienia testu próbnego",
+    "choose_length": "Liczba pytań",
+    "length_all": "Wszystkie pytania",
+    "real_test": "prawdziwy test",
+    "choose_topic": "Temat",
+    "all_topics": "Wszystkie tematy",
+    "timer_label": "Odliczanie",
+    "timer_on": "Wł. (warunki egzaminu)",
+    "timer_off": "Wył.",
+    "start": "Start",
+    "pass_mark": "Próg zdania",
+    "question_word": "Pytanie",
+    "of_word": "z",
+    "flag": "Oznacz",
+    "unflag": "Usuń oznaczenie",
+    "next": "Dalej",
+    "finish": "Zakończ",
+    "correct_word": "Poprawnie",
+    "incorrect_word": "Niepoprawnie",
+    "why_label": "Dlaczego",
+    "reference_label": "Źródło",
+    "results": "Wyniki",
+    "passed": "Zaliczony",
+    "not_passed": "Niezaliczony",
+    "correct_label": "Poprawnie",
+    "time_used": "Czas trwania",
+    "review_answers": "Przejrzyj odpowiedzi",
+    "try_again": "Spróbuj ponownie",
+    "home": "Start",
+    "topics": "Tematy",
+    "category": "Kategoria",
+    "practice": "Ćwiczenia",
+    "bank": "Baza",
+    "export": "Eksportuj bazę",
+    "import": "Importuj bazę",
+    "reset": "Wyzeruj postępy",
+    "own_questions": "Nasze pytania",
+    "own_questions_note": "Pytania przygotowane na podstawie naszych materiałów i zaimportowanych partii stron trzecich, zgodne z Kodeksem Drogowym (Open Government Licence) oraz tematami programu DVSA LGV.",
+    "not_dvsa": "Niezależny prototyp. Nie jest powiązany z DVSA, nie jest przez DVSA wspierany ani zatwierdzony. To nie jest oficjalna baza pytań do egzaminu DVSA i nie zawiera aktualnych pytań egzaminacyjnych. Treść pytań pochodzi z własnych i zewnętrznych źródeł — przed publikacją upewnij się, że masz do nich prawa.",
+    "hazard_title": "Percepcja zagrożeń",
+    "hazard_how": "Nasza własna animacja CGI. Naciśnij Oznacz (lub dotknij klipu), gdy tylko dostrzegzesz rozwijające się zagrożenie.",
+    "hazard_window": "Okno zagrożenia",
+    "hazsim_title": "Symulator części 1b — 83 klipy",
+    "hazsim_note": "Pełny trener percepcji zagrożeń: 83 oryginalne animowane klipy z kabiny, zestawy egzaminacyjne z 19 klipów, przedziały punktowe i ochrona przed spamem.",
+    "hazsim_btn": "Otwórz symulator 83 klipów",
+    "start_clip": "Rozpocznij klip",
+    "replay": "Odtwórz ponownie",
+    "own_clip": "Nasz własny klip — nie jest materiałem DVSA.",
+    "score_label": "Punkty",
+    "too_early": "Za wcześnie — kliknąłeś(-aś), zanim zagrożenie się rozwinęło.",
+    "excellent": "Doskonale — dostrzegłeś(-aś) je wcześnie.",
+    "good": "Dobrze — dostrzegłeś(-aś) je.",
+    "late": "Za późno — następnym razem skanuj szybciej.",
+    "missed": "Pominięte — zagrożenie się rozwinęło, a Ty nie zareagowałeś(-aś).",
+    "no_response": "Brak reakcji — klip się zakończył.",
+    "elapsed": "Minęło",
+    "remaining": "Pozostało",
+    "no_timer": "Bez odliczania",
+    "mock_test": "Test próbny",
+    "back": "Wstecz",
+    "exit_test": "Wyjdź z testu",
+    "confirm_exit": "Opuścić ten test? Twoje odpowiedzi zostaną utracone.",
+    "never": "—",
+    "bank_count": "Pytania w bazie",
+    "bank_schema": "Schemat pytań",
+    "bank_import_note": "Zaimportuj tablicę JSON w tym samym schemacie, aby zastąpić wbudowaną bazę. Najpierw wyeksportuj, by zobaczyć format.",
+    "progress_reset_done": "Postępy wyczyszczone.",
+    "bank_imported": "Baza zaimportowana.",
+    "bank_import_bad": "Import nie powiódł się: nieprawidłowy plik.",
+    "restore_bank": "Przywróć wbudowaną bankę",
+    "bank_restored": "Przywrócono wbudowaną bankę.",
+    "privacy_policy": "Polityka prywatności",
+    "review_yours": "Ty",
+    "review_correct": "Poprawna odpowiedź",
+    "difficulty": "Trudność",
+    "cat_all": "Wszystkie",
+    "start_topic": "Każdy temat uruchamia zestaw ćwiczeń z 10 pytań.",
+    "no_questions": "W tym temacie nie ma jeszcze pytań.",
+    "tr_draft": "Polish translations are draft.",
+    "install_btn": "Zainstaluj na telefonie",
+    "install_note": "Aby zainstalować: otwórz tę stronę w przeglądarce telefonu, a następnie wybierz „Dodaj do ekranu startowego”."
+  },
+  hi: {
+    "app_name": "LGV Theory Lab",
+    "home_sub": "अपने-स्वकीय बैंक वाला प्रोटोटाइप • ड्राइवर CPC भाग 1a प्रारूप",
+    "questions": "प्रश्न",
+    "best_score": "सर्वश्रेष्ठ स्कोर",
+    "accuracy": "शुद्धता",
+    "answered": "उत्तर दिए",
+    "start_mock": "मॉक परीक्षण शुरू करें",
+    "practice_topics": "विषय के अनुसार अभ्यास",
+    "hazard_demo": "खतरा बोध प्रदर्शन",
+    "hazard": "खतरा",
+    "mock_setup": "मॉक परीक्षण सेटअप",
+    "choose_length": "प्रश्नों की संख्या",
+    "length_all": "सभी प्रश्न",
+    "real_test": "वास्तविक परीक्षण",
+    "choose_topic": "विषय",
+    "all_topics": "सभी विषय",
+    "timer_label": "घड़ी",
+    "timer_on": "चालू (परीक्षण की शर्तों में)",
+    "timer_off": "बंद",
+    "start": "शुरू करें",
+    "pass_mark": "उत्तीर्ण अंक",
+    "question_word": "प्रश्न",
+    "of_word": "/",
+    "flag": "चिह्नित करें",
+    "unflag": "चिह्न हटाएँ",
+    "next": "अगला",
+    "finish": "समाप्त",
+    "correct_word": "सही",
+    "incorrect_word": "ग़लत",
+    "why_label": "क्यों",
+    "reference_label": "संदर्भ",
+    "results": "परिणाम",
+    "passed": "उत्तीर्ण",
+    "not_passed": "अनुत्तीर्ण",
+    "correct_label": "सही",
+    "time_used": "लगा समय",
+    "review_answers": "उत्तर देखें",
+    "try_again": "फिर प्रयास करें",
+    "home": "होम",
+    "topics": "विषय",
+    "category": "श्रेणी",
+    "practice": "अभ्यास",
+    "bank": "बैंक",
+    "export": "बैंक निर्यात करें",
+    "import": "बैंक आयात करें",
+    "reset": "प्रगति रीसेट करें",
+    "own_questions": "हमारे अपने प्रश्न",
+    "own_questions_note": "हमारी अपनी सामग्री और आयातित तृतीय-पक्ष बैचों से संकलित प्रश्न, जो हाईवे कोड (ओपन गवर्नमेंट लाइसेंस) और DVSA LGV पाठ्यक्रम के विषयों के अनुरूप लिखे गए हैं।",
+    "not_dvsa": "स्वतंत्र प्रोटोटाइप। DVSA से संबद्ध, अनुमोदित या समर्थित नहीं। यह DVSA का संशोधन प्रश्न बैंक नहीं है और इसमें कोई लाइव सिद्ध परीक्षण प्रश्न नहीं हैं। प्रश्न-सामग्री हमारे अपने और तृतीय-पक्ष स्रोतों से संकलित है — प्रकाशित करने से पहले सुनिश्चित करें कि आपके पास अधिकार हैं।",
+    "hazard_title": "खतरा बोध",
+    "hazard_how": "हमारा अपना CGI क्लिप। विकसित होता खतरा दिखते ही चिह्नित करें (या क्लिप पर टैप करें)।",
+    "hazard_window": "खतरा अंतराल",
+    "hazsim_title": "83-क्लिप वाला भाग 1b सिम्युलेटर",
+    "hazsim_note": "पूर्ण खतरा बोध प्रशिक्षक: 83 मूल एनिमेटेड कैब क्लिप, 19-क्लिप परीक्षा सेट, स्कोर बैंड और स्पैम सुरक्षा।",
+    "hazsim_btn": "83-क्लिप सिम्युलेटर खोलें",
+    "start_clip": "क्लिप शुरू करें",
+    "replay": "फिर से चलाएँ",
+    "own_clip": "हमारा अपना क्लिप — DVSA सामग्री नहीं।",
+    "score_label": "स्कोर",
+    "too_early": "बहुत जल्दी — आपने खतरे के विकसित होने से पहले क्लिक किया।",
+    "excellent": "उत्कृष्ट — आपने जल्दी पहचाना।",
+    "good": "अच्छा — आपने पहचाना।",
+    "late": "देर — अगली बार पहले देखें।",
+    "missed": "छूट गया — खतरा विकसित हुआ और आपने प्रतिक्रिया नहीं दी।",
+    "no_response": "कोई प्रतिक्रिया नहीं — क्लिप समाप्त हुआ।",
+    "elapsed": "बीता",
+    "remaining": "शेष",
+    "no_timer": "कोई घड़ी नहीं",
+    "mock_test": "मॉक परीक्षण",
+    "back": "वापस",
+    "exit_test": "परीक्षण छोड़ें",
+    "confirm_exit": "यह परीक्षण छोड़ें? आपके उत्तर खो जाएँगे।",
+    "never": "—",
+    "bank_count": "बैंक में प्रश्न",
+    "bank_schema": "प्रश्न स्कीमा",
+    "bank_import_note": "बिल्ट-इन बैंक बदलने के लिए उसी स्कीमा में JSON सरणी आयात करें। प्रारूप देखने के लिए पहले निर्यात करें।",
+    "progress_reset_done": "प्रगति साफ़ कर दी गई।",
+    "bank_imported": "बैंक आयात हो गया।",
+    "bank_import_bad": "आयात विफल: अमान्य फ़ाइल।",
+    "restore_bank": "बिल्ट-इन बैंक पुनर्स्थापित करें",
+    "bank_restored": "बिल्ट-इन बैंक पुनर्स्थापित हुआ।",
+    "privacy_policy": "गोपनीयता नीति",
+    "review_yours": "आपका",
+    "review_correct": "सही उत्तर",
+    "difficulty": "कठिनाई",
+    "cat_all": "सभी",
+    "start_topic": "प्रत्येक विषय 10 प्रश्नों का अभ्यास सेट चलाता है।",
+    "no_questions": "इस विषय में अभी कोई प्रश्न नहीं है।",
+    "tr_draft": "Hindi translations are draft.",
+    "install_btn": "अपने फ़ोन पर इंस्टॉल करें",
+    "install_note": "इंस्टॉल करने के लिए: यह पेज अपने फ़ोन के ब्राउज़र में खोलें, फिर \"Add to Home Screen\" का उपयोग करें।"
+  },
+  ur: {
+    "app_name": "LGV Theory Lab",
+    "home_sub": "اپنے بینک کا نمونہ • ڈرائیور CPC حصہ 1a فارمیٹ",
+    "questions": "سوالات",
+    "best_score": "بہترین اسکور",
+    "accuracy": "درستگی",
+    "answered": "جواب دیے گئے",
+    "start_mock": "موک امتحان شروع کریں",
+    "practice_topics": "موضوع کے مطابق مشق کریں",
+    "hazard_demo": "خطرے کے احساس کا ڈیمو",
+    "hazard": "خطرات",
+    "mock_setup": "موک امتحان کی تنصیب",
+    "choose_length": "سوالات کی تعداد",
+    "length_all": "تمام سوالات",
+    "real_test": "اصلی امتحان",
+    "choose_topic": "موضوع",
+    "all_topics": "تمام موضوعات",
+    "timer_label": "ٹائمر",
+    "timer_on": "آن (امتحان کی شرائط کے مطابق)",
+    "timer_off": "آف",
+    "start": "شروع کریں",
+    "pass_mark": "پاس نمبر",
+    "question_word": "سوال",
+    "of_word": "/",
+    "flag": "نشان زد کریں",
+    "unflag": "نشان ہٹائیں",
+    "next": "اگلا",
+    "finish": "ختم",
+    "correct_word": "درست",
+    "incorrect_word": "غلط",
+    "why_label": "کیوں",
+    "reference_label": "حوالہ",
+    "results": "نتائج",
+    "passed": "پاس",
+    "not_passed": "ناکام",
+    "correct_label": "درست",
+    "time_used": "استعمال شدہ وقت",
+    "review_answers": "جوابات کا جائزہ لیں",
+    "try_again": "دوبارہ کوشش کریں",
+    "home": "ہوم",
+    "topics": "موضوعات",
+    "category": "زمرہ",
+    "practice": "مشق",
+    "bank": "بینک",
+    "export": "بینک برآمد کریں",
+    "import": "بینک درآمد کریں",
+    "reset": "پیش رفت صاف کریں",
+    "own_questions": "اپنے سوالات",
+    "own_questions_note": "ہمارے اپنے مواد اور درآمد شدہ تیسرے فریق کے بیچوں سے مرتب کیے گئے سوالات، جو ہائی وے کوڈ (اوپن گورنمنٹ لائسنس) اور DVSA LGV نصابی موضوعات کے مطابق لکھے گئے ہیں۔",
+    "not_dvsa": "آزاد نمونہ۔ DVSA سے منسلک، منظور یا جاری نہیں۔ یہ DVSA کا نظریاتی سوالیہ بینک نہیں ہے اور اس میں کوئی لائیو تھیوری ٹیسٹ کے سوال شامل نہیں۔ سوالات کا مواد اپنے اور تیسرے فریق ذرائع سے مرتب کیا گیا ہے — اشاعت سے پہلے تصدیق کریں کہ آپ کو حقوق حاصل ہیں۔",
+    "hazard_title": "خطرے کا احساس",
+    "hazard_how": "ہماری اپنی CGI کلپ۔ جیسے ہی خطرہ پیدا ہوتا دیکھیں فوراً نشان زد کریں (یا کلپ پر ٹیپ کریں)۔",
+    "hazard_window": "خطرے کی ونڈو",
+    "hazsim_title": "83 کلپ حصہ 1b سمیولیٹر",
+    "hazsim_note": "ایک مکمل خطرہ احساس ٹرینر: 83 اصل اینیمیٹڈ کیبن کلپیں، 19 کلپ کے امتحانی سیٹس، اسکور بینڈز اور اسپام تحفظ۔",
+    "hazsim_btn": "83 کلپ سمیولیٹر کھولیں",
+    "start_clip": "کلپ شروع کریں",
+    "replay": "دوبارہ چلائیں",
+    "own_clip": "اپنی کلپ — DVSA کا مواد نہیں۔",
+    "score_label": "اسکور",
+    "too_early": "بہت جلدی — آپ نے خطرہ پیدا ہونے سے پہلے کلک کر لی۔",
+    "excellent": "بہترین — آپ نے جلدی بتا لیا۔",
+    "good": "اچھا — آپ نے بتا لیا۔",
+    "late": "دیر — اگلی بار پہلے دیکھیں۔",
+    "missed": "چھوٹ گئے — خطرہ پیدا ہو گیا اور آپ نے جواب نہیں دیا۔",
+    "no_response": "کوئی جواب نہیں — کلپ ختم ہو گئی۔",
+    "elapsed": "گزرے ہوئے",
+    "remaining": "باقی",
+    "no_timer": "کوئی ٹائمر نہیں",
+    "mock_test": "موک امتحان",
+    "back": "واپس",
+    "exit_test": "امتحان چھوڑیں",
+    "confirm_exit": "کیا امتحان چھوڑیں؟ آپ کے جوابات ضائع ہو جائیں گے۔",
+    "never": "—",
+    "bank_count": "بینک میں سوالات",
+    "bank_schema": "سوال کا ڈھانچہ",
+    "bank_import_note": "Built-in بینک بدلنے کے لیے اسی ڈھانچے میں ایک JSON array درآمد کریں۔ فارمیٹ دیکھنے کے لیے پہلے برآمد کریں۔",
+    "progress_reset_done": "پیش رفت صاف کر دی گئی۔",
+    "bank_imported": "بینک درآمد ہو گیا۔",
+    "bank_import_bad": "درآمد ناکام رہی: غلط فائل۔",
+    "restore_bank": "بلٹ اِن بینک بحال کریں",
+    "bank_restored": "بلٹ اِن بینک بحال ہو گیا۔",
+    "privacy_policy": "پرائیویسی پالیسی",
+    "review_yours": "آپ",
+    "review_correct": "درست جواب",
+    "difficulty": "مشکلت",
+    "cat_all": "سب",
+    "start_topic": "ہر موضوع 10 سوالات کا مشقی سیٹ چلاتا ہے۔",
+    "no_questions": "اس موضوع میں ابھی کوئی سوال نہیں۔",
+    "tr_draft": "Urdu translations are draft.",
+    "install_btn": "اپنے فون پر انسٹال کریں",
+    "install_note": "انسٹال کے لیے: یہ صفحہ اپنے فون کے براؤزر میں کھولیں، پھر \"Add to Home Screen\" کا استعمال کریں۔"
+  },
+  ar: {
+    "app_name": "LGV Theory Lab",
+    "home_sub": "نموذج أولي ببنك أسئلة خاص • تنسيق الجزء 1a من CPC السائق",
+    "questions": "أسئلة",
+    "best_score": "أعلى درجة",
+    "accuracy": "الدقة",
+    "answered": "تمت الإجابة",
+    "start_mock": "ابدأ الاختبار التجريبي",
+    "practice_topics": "تدرّب حسب الموضوع",
+    "hazard_demo": "عرض إدراك المخاطر",
+    "hazard": "المخاطر",
+    "mock_setup": "إعداد الاختبار التجريبي",
+    "choose_length": "عدد الأسئلة",
+    "length_all": "كل الأسئلة",
+    "real_test": "الاختبار الفعلي",
+    "choose_topic": "الموضوع",
+    "all_topics": "كل الموضوعات",
+    "timer_label": "المؤقت",
+    "timer_on": "مُفعَّل (بظروف الاختبار)",
+    "timer_off": "متوقف",
+    "start": "ابدأ",
+    "pass_mark": "درجة النجاح",
+    "question_word": "سؤال",
+    "of_word": "من",
+    "flag": "وضع علامة",
+    "unflag": "إزالة العلامة",
+    "next": "التالي",
+    "finish": "إنهاء",
+    "correct_word": "صحيح",
+    "incorrect_word": "خطأ",
+    "why_label": "لماذا",
+    "reference_label": "المرجع",
+    "results": "النتائج",
+    "passed": "ناجح",
+    "not_passed": "غير ناجح",
+    "correct_label": "صحيح",
+    "time_used": "الوقت المستغرق",
+    "review_answers": "مراجعة الإجابات",
+    "try_again": "حاول مرة أخرى",
+    "home": "الرئيسية",
+    "topics": "الموضوعات",
+    "category": "الفئة",
+    "practice": "تدرّب",
+    "bank": "البنك",
+    "export": "تصدير البنك",
+    "import": "استيراد البنك",
+    "reset": "إعادة تعيين التقدم",
+    "own_questions": "أسئلتنا الخاصة",
+    "own_questions_note": "أسئلة مُجمَّعة من موادنا الخاصة ودُفعات خارجية مستوردة، كُتبت وفقًا لقانون الطرق (رخصة الحكومة المفتوحة) وموضوعات منهج DVSA LGV.",
+    "not_dvsa": "نموذج أولي مستقل. غير تابع لـ DVSA ولا مُعتمد ولا مُقرّ منه. هذا ليس بنك أسئلة مراجعة DVSA ولا يحتوي على أسئلة اختبار نظرية حقيقية. محتوى الأسئلة مُجمَّع من مصادرنا ومصادر خارجية — تحقق من امتلاكك للحقوق قبل النشر.",
+    "hazard_title": "إدراك المخاطر",
+    "hazard_how": "مقطع CGI من إنتاجنا. اضغط «وضع علامة» (أو المس المقطع) فور ظهور خطر وشيك.",
+    "hazard_window": "نافذة الخطر",
+    "hazsim_title": "محاكي الجزء 1b بـ 83 مقطعًا",
+    "hazsim_note": "مدرّب كامل لإدراك المخاطر: 83 مقطعًا متحركًا أصليًا لكابينة القيادة، ومجموعات اختبار من 19 مقطعًا، ودرجات تقييم، وحماية من النقرات العشوائية.",
+    "hazsim_btn": "افتح محاكي الـ 83 مقطعًا",
+    "start_clip": "ابدأ المقطع",
+    "replay": "إعادة التشغيل",
+    "own_clip": "مقطع خاص بنا — ليس من مواد DVSA.",
+    "score_label": "النقاط",
+    "too_early": "مبكر جدًا — نقرت قبل تطوّر الخطر.",
+    "excellent": "ممتاز — اكتشفته مبكرًا.",
+    "good": "جيد — اكتشفته.",
+    "late": "متأخر — افحص الطريق مبكرًا في المرة القادمة.",
+    "missed": "فاتك — تطوّر الخطر ولم تستجب.",
+    "no_response": "لا استجابة — انتهى المقطع.",
+    "elapsed": "المنقضي",
+    "remaining": "المتبقي",
+    "no_timer": "بدون مؤقت",
+    "mock_test": "اختبار تجريبي",
+    "back": "رجوع",
+    "exit_test": "الخروج من الاختبار",
+    "confirm_exit": "هل تريد مغادرة هذا الاختبار؟ ستفقد إجاباتك.",
+    "never": "—",
+    "bank_count": "أسئلة في البنك",
+    "bank_schema": "مخطط الأسئلة",
+    "bank_import_note": "استورد مصفوفة JSON بنفس المخطط لاستبدال البنك المدمج. صدّر أولًا لرؤية الصيغة.",
+    "progress_reset_done": "تم مسح التقدم.",
+    "bank_imported": "تم استيراد البنك.",
+    "bank_import_bad": "فشل الاستيراد: ملف غير صالح.",
+    "restore_bank": "استعادة البنك المدمج",
+    "bank_restored": "تمت استعادة البنك المدمج.",
+    "privacy_policy": "سياسة الخصوصية",
+    "review_yours": "أنت",
+    "review_correct": "الإجابة الصحيحة",
+    "difficulty": "الصعوبة",
+    "cat_all": "الكل",
+    "start_topic": "كل موضوع يشغّل مجموعة تدريب من 10 أسئلة.",
+    "no_questions": "لا توجد أسئلة في هذا الموضوع بعد.",
+    "tr_draft": "الترجمات العربية مسودة.",
+    "install_btn": "ثبّته على هاتفك",
+    "install_note": "للتثبيت: افتح هذه الصفحة في متصفح هاتفك، ثم استخدم «إضافة إلى الشاشة الرئيسية»."
+  },
+  zh: {
+    "app_name": "LGV Theory Lab",
+    "home_sub": "自有题库原型 • Driver CPC 第 1a 部分格式",
+    "questions": "题",
+    "best_score": "最佳成绩",
+    "accuracy": "正确率",
+    "answered": "已作答",
+    "start_mock": "开始模拟考试",
+    "practice_topics": "按主题练习",
+    "hazard_demo": "危险感知演示",
+    "hazard": "危险感知",
+    "mock_setup": "模拟考试设置",
+    "choose_length": "题目数量",
+    "length_all": "全部题目",
+    "real_test": "正式考试",
+    "choose_topic": "主题",
+    "all_topics": "全部主题",
+    "timer_label": "计时器",
+    "timer_on": "开启（考试条件）",
+    "timer_off": "关闭",
+    "start": "开始",
+    "pass_mark": "及格线",
+    "question_word": "第",
+    "of_word": "题，共",
+    "flag": "标记",
+    "unflag": "取消标记",
+    "next": "下一题",
+    "finish": "完成",
+    "correct_word": "回答正确",
+    "incorrect_word": "回答错误",
+    "why_label": "为什么",
+    "reference_label": "参考",
+    "results": "成绩",
+    "passed": "已通过",
+    "not_passed": "未通过",
+    "correct_label": "正确答案",
+    "time_used": "用时",
+    "review_answers": "查看答案",
+    "try_again": "再试一次",
+    "home": "主页",
+    "topics": "主题",
+    "category": "分类",
+    "practice": "练习",
+    "bank": "题库",
+    "export": "导出题库",
+    "import": "导入题库",
+    "reset": "重置进度",
+    "own_questions": "我们自己的题目",
+    "own_questions_note": "题目由我们自己的资料汇编，并导入了第三方批次，依据《公路法规》（开放政府许可）及 DVSA LGV 考试大纲主题编写。",
+    "not_dvsa": "独立原型。与 DVSA 无任何关联，亦未获其认可或批准。这不是 DVSA 官方复习题库，不包含真实的理论考试题目。题目内容来自自有及第三方来源——发布前请确认您拥有相关权利。",
+    "hazard_title": "危险感知",
+    "hazard_how": "这是我们自己制作的 CGI 片段。一旦发现正在形成的危险，立即点击“标记”（或点击片段）。",
+    "hazard_window": "危险窗口",
+    "hazsim_title": "83 个片段的第 1b 部分模拟器",
+    "hazsim_note": "完整的危险感知训练器：83 个原创动画驾驶室片段、19 个片段的考试套题、评分区间以及防误点保护。",
+    "hazsim_btn": "打开 83 片段模拟器",
+    "start_clip": "播放片段",
+    "replay": "重新播放",
+    "own_clip": "我们自己的片段——并非 DVSA 资料。",
+    "score_label": "得分",
+    "too_early": "过早——危险尚未形成就点击了。",
+    "excellent": "优秀——你发现得很早。",
+    "good": "不错——你发现了它。",
+    "late": "偏晚——下次请提前扫描。",
+    "missed": "错过——危险已经形成，但你没有反应。",
+    "no_response": "无响应——片段已结束。",
+    "elapsed": "已用",
+    "remaining": "剩余",
+    "no_timer": "无计时器",
+    "mock_test": "模拟考试",
+    "back": "返回",
+    "exit_test": "退出考试",
+    "confirm_exit": "确定退出本次考试？你的答案将会丢失。",
+    "never": "—",
+    "bank_count": "题库题目数",
+    "bank_schema": "题目数据结构",
+    "bank_import_note": "导入相同结构的 JSON 数组即可替换内置题库。先导出可查看格式。",
+    "progress_reset_done": "进度已清除。",
+    "bank_imported": "题库已导入。",
+    "bank_import_bad": "导入失败：文件无效。",
+    "restore_bank": "恢复内置题库",
+    "bank_restored": "已恢复内置题库。",
+    "privacy_policy": "隐私政策",
+    "review_yours": "你的答案",
+    "review_correct": "正确答案",
+    "difficulty": "难度",
+    "cat_all": "全部",
+    "start_topic": "每个主题运行一套 10 题的练习题。",
+    "no_questions": "该主题暂无题目。",
+    "tr_draft": "Chinese translations are draft.",
+    "install_btn": "安装到手机",
+    "install_note": "安装方法：在手机浏览器中打开此页面，然后使用“添加到主屏幕”。"
+  },
+  cy: {
+    "app_name": "LGV Theory Lab",
+    "home_sub": "Prototip banc ei hun • Fformat CPC Gyrrwr 1a",
+    "questions": "cwestiynau",
+    "best_score": "Sgôr gorau",
+    "accuracy": "Cywirdeb",
+    "answered": "Wedi'i ateb",
+    "start_mock": "Dechrau prawf ffug",
+    "practice_topics": "Ymarfer yn ôl pwnc",
+    "hazard_demo": "Demo canfyddiad peryglon",
+    "hazard": "Perygl",
+    "mock_setup": "Gosod prawf ffug",
+    "choose_length": "Nifer y cwestiynau",
+    "length_all": "Pob cwestiwn",
+    "real_test": "prawf go iawn",
+    "choose_topic": "Pwnc",
+    "all_topics": "Pob pwnc",
+    "timer_label": "Amserydd",
+    "timer_on": "Ymlaen (amodau prawf)",
+    "timer_off": "I ffwrdd",
+    "start": "Dechrau",
+    "pass_mark": "Marc pasio",
+    "question_word": "Cwestiwn",
+    "of_word": "o",
+    "flag": "Fflagio",
+    "unflag": "Dad-fflagio",
+    "next": "Nesaf",
+    "finish": "Gorffen",
+    "correct_word": "Cywir",
+    "incorrect_word": "Anghywir",
+    "why_label": "Pam",
+    "reference_label": "Cyfeirnod",
+    "results": "Canlyniadau",
+    "passed": "Wedi pasio",
+    "not_passed": "Heb basio",
+    "correct_label": "Cywir",
+    "time_used": "Amser a ddefnyddiwyd",
+    "review_answers": "Adolygu atebion",
+    "try_again": "Rhoi cynnig arall",
+    "home": "Hafan",
+    "topics": "Pynciau",
+    "category": "Categori",
+    "practice": "Ymarfer",
+    "bank": "Banc",
+    "export": "Allforio banc",
+    "import": "Mewnforio banc",
+    "reset": "Ailosod cynnydd",
+    "own_questions": "Ein cwestiynau",
+    "own_questions_note": "Cwestiynau wedi'u crynhoi o'n mater ein hunain a phytsiau trydydd parti wedi'u mewnforio, wedi'u ysgrifennu yn seiliedig ar y Cod Yd (Trwydded Llywodraeth Agored) a phynciau pwnc DVSA LGV.",
+    "not_dvsa": "Prototip annibynnol. Nid yw'n gysylltiedig â'r DVSA nac yn cael ei gymeradwyo na'i hawyro ganddo. Nid yw hwn yn fanc cwestiynau adolygu'r DVSA ac nid yw'n cynnwys cwestiynau prawf theori byw. Mae cynnwys y cwestiynau wedi'u crynhoi o ffynonellau ein hunain a thrydydd parti — cadarnhewch eich bod yn dal y hawliau cyn cyhoeddi.",
+    "hazard_title": "Canfyddiad peryglon",
+    "hazard_how": "Ein clip CGI ein hunain. Pwyswch Fflagio (neu dapiwch y clip) ar unwaith pan welwch berygl yn datblygu.",
+    "hazard_window": "Ffenestr berygl",
+    "hazsim_title": "Efelychwr 1b 83 clip",
+    "hazsim_note": "Hyfforddwr canfyddiad peryglon llawn: 83 o glipidau cab animeiddio gwreiddiol, setiau prawf 19 clip, bandiau sgorio ac gwrth-sbam.",
+    "hazsim_btn": "Agor yr efelychwr 83 clip",
+    "start_clip": "Dechrau clip",
+    "replay": "Ailchwarae",
+    "own_clip": "Ein clip ein hunain — nid deunydd DVSA yw.",
+    "score_label": "Sgôr",
+    "too_early": "Rhy gynnar — wnaethoch glicio cyn i'r perygl ddatblygu.",
+    "excellent": "Rhagorol — wnaethoch ei canfod yn gynnar.",
+    "good": "Da — wnaethoch ei canfod.",
+    "late": "Yn hwyr — sganiwch yn gynnar y tro nesaf.",
+    "missed": "Wedi'i fethu — datblygwyd y perygl ac ni wnaethoch ymateb.",
+    "no_response": "Dim ymateb — daeth y clip i ben.",
+    "elapsed": "Amser a aeth heibio",
+    "remaining": "Ar ôl",
+    "no_timer": "Dim amserydd",
+    "mock_test": "Prawf ffug",
+    "back": "Yn ôl",
+    "exit_test": "Gadael y prawf",
+    "confirm_exit": "Gadael y prawf hwn? Bydd eich atebion yn cael eu colli.",
+    "never": "—",
+    "bank_count": "Cwestiynau yn y banc",
+    "bank_schema": "Schema cwestiwn",
+    "bank_import_note": "Mewnforiwch afrif JSON yn yr un schema i ddisodli'r banc adeiledig. Allforiwch yn gyntaf i weld y fformat.",
+    "progress_reset_done": "Cynnydd wedi'i glirio.",
+    "bank_imported": "Banc wedi'i fewnforio.",
+    "bank_import_bad": "Methodd y mewnforio: ffeil annilys.",
+    "restore_bank": "Adfer y banc mewnol",
+    "bank_restored": "Adferwyd y banc mewnol.",
+    "privacy_policy": "Polisi Preifatrwydd",
+    "review_yours": "Chi",
+    "review_correct": "Ateb cywir",
+    "difficulty": "Anhawster",
+    "cat_all": "Y cyfan",
+    "start_topic": "Mae pob pwnc yn rhedeg set ymarfer o 10 cwestiwn.",
+    "no_questions": "Dim cwestiynau yn y pwnc hwn eto.",
+    "tr_draft": "Mae'r cyfieithiadau Cymraeg yn drafft.",
+    "install_btn": "Gosod ar eich ffôn",
+    "install_note": "I'w osod: agorwch y dudalen hon yn porwr eich ffôn, yna defnyddiwch \"Ychwanegu at sgrin gartref\"."
+  },
+};
+
+var SCHEMA_SAMPLE='{\n  "id": "checks-06",\n  "cat": "checks",\n  "diff": 1,\n  "q": "Question stem",\n  "opts": ["Option A","Option B","Option C","Option D"],\n  "ans": 0,\n  "why": "Explanation shown after answering",\n  "ref": "Highway Code — topic",\n  "tr": { "q": "...", "opts": ["...","...","...","..."], "why": "..." }\n}';
+
+var state={
+  lang:"en",
+  screen:"home",
+  bank:loadBank(),
+  progress:loadProgress(),
+  setup:{len:10, cat:"all", timer:true},
+  session:null,
+  haz:{raf:null,start:0,result:null,playing:false,finished:false}
+};
+
+/* ---------- helpers ---------- */
+function T(k){ return (I18N[state.lang]&&I18N[state.lang][k]) || I18N.en[k] || k; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+var CAT_I18N={
+    "pl": {
+      "checks": "Kontrola pojazdu",
+      "load": "Zabezpieczenie ładunku",
+      "hours": "Godziny pracy i tachograf",
+      "speed": "Prędkość i hamowanie",
+      "signs": "Znaki i sygnały",
+      "vulnerable": "Uczestnicy ruchu najbardziej narażeni",
+      "docs": "Dokumenty i CPC",
+      "hazard": "Uważność na zagrożenia",
+      "weights": "Masy i wymiary",
+      "brakes": "Hamulce i prowadzenie",
+      "coupling": "Sprzęganie i przyczepy",
+      "mechanics": "Mechanika i opony",
+      "adr": "ADR i towary niebezpieczne",
+      "regs": "Przepisy i ekologia"
+    },
+    "hi": {
+      "checks": "वाहन जाँच",
+      "load": "लोड सुरक्षा",
+      "hours": "समय और टैकोग्राफ",
+      "speed": "गति और ब्रेक",
+      "signs": "यातायात संकेत",
+      "vulnerable": "जोखिमग्रस्त सड़क उपयोगकर्ता",
+      "docs": "दस्तावेज़ और CPC",
+      "hazard": "खतरा जागरूकता",
+      "weights": "भार और आयाम",
+      "brakes": "ब्रेक और संचालन",
+      "coupling": "कपलिंग और ट्रेलर",
+      "mechanics": "यांत्रिकी और टायर",
+      "adr": "ADR और खतरनाक सामान",
+      "regs": "नियम और पर्यावरण"
+    },
+    "ur": {
+      "checks": "گاڑی کی جانچ",
+      "load": "لڈ کی حفاظت",
+      "hours": "اوقات اور ٹیکوگراف",
+      "speed": "رفتار اور بریکنگ",
+      "signs": "نشان اور سگنلز",
+      "vulnerable": "کمزور سڑک صارفین",
+      "docs": "دستاویزات اور CPC",
+      "hazard": "خطرے کا آگاہی",
+      "weights": "وزن اور طول و عرض",
+      "brakes": "بریک اور ہینڈلنگ",
+      "coupling": "کپلنگ اور ٹریلر",
+      "mechanics": "مکینک اور ٹائر",
+      "adr": "ADR اور خطرناک سامان",
+      "regs": "ضابطے اور ماحول"
+    },
+    "ar": {
+      "checks": "فحص المركبة",
+      "load": "أمن الحمولة",
+      "hours": "الساعات وجهاز التاكوغراف",
+      "speed": "السرعة والفرامل",
+      "signs": "اللافتات والإشارات",
+      "vulnerable": "مستخدمو الطريق الضعفاء",
+      "docs": "المستندات و CPC",
+      "hazard": "الوعي بالمخاطر",
+      "weights": "الأوزان والأبعاد",
+      "brakes": "الفرامل والتحكم",
+      "coupling": "الوصلات والمقطورات",
+      "mechanics": "الميكانيكا والإطارات",
+      "adr": "ADR والبضائع الخطرة",
+      "regs": "اللوائح والبيئة"
+    },
+    "zh": {
+      "checks": "车辆检查",
+      "load": "货物固定",
+      "hours": "工时与行车记录仪",
+      "speed": "车速与制动",
+      "signs": "标志与信号",
+      "vulnerable": "弱势道路使用者",
+      "docs": "证件与 CPC",
+      "hazard": "危险意识",
+      "weights": "重量与尺寸",
+      "brakes": "制动与操控",
+      "coupling": "连接与挂车",
+      "mechanics": "机械与轮胎",
+      "adr": "ADR 与危险品",
+      "regs": "法规与环保"
+    },
+    "cy": {
+      "checks": "Gwiriadau cerbydau",
+      "load": "Diogelwch llwyth",
+      "hours": "Oriau a thachograff",
+      "speed": "Cyflymder a breicio",
+      "signs": "Arwyddion a signalau",
+      "vulnerable": "Defnyddwyr ffordd bregus",
+      "docs": "Dogfennau a CPC",
+      "hazard": "Ymwybyddiaeth o beryglon",
+      "weights": "Pwysau a dimensiynau",
+      "brakes": "Brecio a thrin",
+      "coupling": "Cyplysu a threlars",
+      "mechanics": "Mecaneg a theiars",
+      "adr": "ADR a nwyddau peryglus",
+      "regs": "Rheoliadau a'r amgylchedd"
+    }
+  };  /* category names for cy/pl/hi/ur/ar/zh — merged from ui_*.json */
+function catName(c){ var ci=CAT_I18N[state.lang]; if(ci&&ci[c]) return ci[c];
+  return (CATS[c]&&CATS[c][state.lang]) || (CATS[c]&&CATS[c].en) || c; }
+function qt(q,field){ var l=state.lang; if(l!=="en"&&q[l]&&q[l][field]!==undefined) return q[l][field]; return q[field]; }
+function applyDir(){ document.documentElement.lang=state.lang;
+  document.documentElement.dir=(state.lang==="ur"||state.lang==="ar")?"rtl":"ltr"; }
+function fmtTime(s){ s=Math.max(0,Math.floor(s)); var m=Math.floor(s/60),r=s%60;
+  return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+function diffLabel(d){ return d===1?"●○○":d===2?"●●○":"●●●"; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1));
+  var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function toast(msg){ var t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(function(){t.classList.add("show");},10);
+  setTimeout(function(){t.classList.remove("show"); setTimeout(function(){t.remove();},200);},2200); }
+
+function loadBank(){ return BANK_DEFAULT.slice(); }
+function loadProgress(){
+  try{ var raw=localStorage.getItem(LS_PROG); if(raw) return JSON.parse(raw); }catch(e){}
+  return {answered:0,correct:0,bestScore:0,attempts:0,byCat:{}};
+}
+function saveProgress(){ try{ localStorage.setItem(LS_PROG,JSON.stringify(state.progress)); }catch(e){} }
+
+function plannedCount(){
+  var s=state.setup;
+  var pool=state.bank.filter(function(q){ return s.cat==="all"||q.cat===s.cat; });
+  return Math.min(s.len,pool.length);
+}
+
+/* ---------- navigation ---------- */
+function show(name){
+  state.screen=name;
+  var screens=document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++) screens[i].classList.toggle("active",screens[i].id==="screen-"+name);
+  renderNav();
+  if(name==="home") renderHome();
+  else if(name==="setup") renderSetup();
+  else if(name==="test") renderTest();
+  else if(name==="results") renderResults();
+  else if(name==="topics") renderTopics();
+  window.scrollTo(0,0);
+}
+function renderNav(){
+  var btns=document.querySelectorAll(".bottomnav button");
+  for(var i=0;i<btns.length;i++){
+    var on=btns[i].getAttribute("data-action")==="nav-"+state.screen;
+    btns[i].classList.toggle("active",on);
+    var lbl=btns[i].querySelector("[data-nav]");
+    if(lbl){ var key=lbl.getAttribute("data-nav"); lbl.textContent=T(key==="setup"?"mock_test":key); }
+  }
+  document.getElementById("brandName").textContent=T("app_name");
+  var langBtn=document.getElementById("langBtn"); if(langBtn) langBtn.value=state.lang;
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var p=state.progress;
+  var acc=p.answered?Math.round(p.correct/p.answered*100):0;
+  var best=p.bestScore?p.bestScore+"%":T("never");
+  var html="";
+  html+='<div class="card"><div class="hero-top"><span class="chip">Vehicle safety practice</span></div>'
+    +'<h1>'+esc(T("app_name"))+'</h1>'
+    +'<p class="note">'+esc(T("home_sub"))+'</p>'
+    +'<div class="stat-grid">'
+    +'<div class="stat"><div class="num">'+state.bank.length+'</div><div class="lbl">'+esc(T("questions"))+'</div></div>'
+    +'<div class="stat"><div class="num">'+esc(best)+'</div><div class="lbl">'+esc(T("best_score"))+'</div></div>'
+    +'<div class="stat"><div class="num">'+acc+'%</div><div class="lbl">'+esc(T("accuracy"))+'</div></div>'
+    +'</div>'
+    +'<button class="btn btn-primary" data-action="nav-setup">'+esc(T("start_mock"))+'</button>'
+    +'<div class="btn-row"><button class="btn btn-ghost" data-action="nav-topics">'+esc(T("practice_topics"))+'</button>'
+    +'</div></div>';
+  html+='<div class="legal"><strong>'+esc(T("not_dvsa"))+'</strong><br><a href="./privacy.html">'+esc(T("privacy_policy"))+'</a></div>';
+  html+='<button class="btn btn-ghost" id="installBtn" data-action="install-app" style="display:none">'+esc(T("install_btn"))+'</button>';
+  html+='<p class="note" style="text-align:center">'+esc(T("install_note"))+'</p>';
+  if(state.lang!=="en") html+='<p class="note" style="text-align:center">'+esc(T("tr_draft"))+'</p>';
+  document.getElementById("homeWrap").innerHTML=html;
+}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+  var s=state.setup;
+  var n=plannedCount();
+  var pass=Math.ceil(0.85*n);
+  var html='<div class="card"><h2>'+esc(T("mock_setup"))+'</h2>';
+  html+='<div class="label">'+esc(T("choose_length"))+'</div><div class="seg">';
+  var lens=[5,10];
+  for(var i=0;i<lens.length;i++){
+    var ln=lens[i];
+    var lbl=ln===100?("100 ("+T("real_test")+")"):ln+" "+T("questions");
+    html+='<button data-action="setup-len" data-len="'+ln+'" class="'+(s.len===ln?"on":"")+'">'+esc(lbl)+'</button>';
+  }
+  html+='</div>';
+  html+='<div class="label">'+esc(T("choose_topic"))+'</div><div class="seg">';
+  html+='<button data-action="setup-cat" data-cat="all" class="'+(s.cat==="all"?"on":"")+'">'+esc(T("all_topics"))+'</button>';
+  var cats=Object.keys(CATS);
+  for(var j=0;j<cats.length;j++){
+    html+='<button data-action="setup-cat" data-cat="'+cats[j]+'" class="'+(s.cat===cats[j]?"on":"")+'">'+esc(catName(cats[j]))+'</button>';
+  }
+  html+='</div>';
+  html+='<div class="label">'+esc(T("timer_label"))+'</div><div class="seg">'
+    +'<button data-action="setup-timer" data-t="1" class="'+(s.timer?"on":"")+'">'+esc(T("timer_on"))+'</button>'
+    +'<button data-action="setup-timer" data-t="0" class="'+(!s.timer?"on":"")+'">'+esc(T("timer_off"))+'</button></div>';
+  html+='<p class="note">'+n+' '+esc(T("questions"))+' • '+esc(T("pass_mark"))+': '+pass+'/'+n+'</p>';
+  html+='<button class="btn btn-primary" data-action="start-mock">'+esc(T("start"))+'</button></div>';
+  html+='<div class="legal"><strong>'+esc(T("not_dvsa"))+'</strong><br><a href="./privacy.html">'+esc(T("privacy_policy"))+'</a></div>';
+  document.getElementById("setupWrap").innerHTML=html;
+}
+
+/* ---------- test engine ---------- */
+function buildQuestions(cat,len,timer){
+  var pool=state.bank.filter(function(q){ return cat==="all"||q.cat===cat; });
+  pool=shuffle(pool.slice());
+  var n=Math.min(len,pool.length);
+  return pool.slice(0,n);
+}
+function startSession(mode,cat){
+  var s=mode==="mock"?state.setup:{len:10,cat:cat||"all",timer:false};
+  var qs=buildQuestions(s.cat,s.len,s.timer);
+  if(!qs.length){ toast(T("no_questions")); return; }
+  state.session={mode:mode,questions:qs,idx:0,answers:[],flagged:{},locked:false,finished:false,
+    timer:s.timer,totalSeconds:s.timer?qs.length*SECONDS_PER_QUESTION:0,remaining:s.timer?qs.length*SECONDS_PER_QUESTION:0,elapsed:0,
+    start:Date.now(),interval:null,correct:0,score:0,pass:false,end:null};
+  show("test");
+  sesTimerStart();
+}
+function sesTimerStart(){
+  var ses=state.session; if(!ses) return;
+  ses.interval=setInterval(function(){
+    if(ses.finished) return;
+    if(ses.timer){ ses.remaining--; if(ses.remaining<=0){ ses.remaining=0; updateTimerEl(); finishSession(); return; } }
+    else { ses.elapsed++; }
+    updateTimerEl();
+  },1000);
+  updateTimerEl();
+}
+function updateTimerEl(){
+  var el=document.getElementById("timerVal"); if(!el||!state.session) return;
+  var ses=state.session;
+  if(ses.timer){ el.textContent=fmtTime(ses.remaining); el.classList.toggle("low",ses.remaining<=60); }
+  else { el.textContent=fmtTime(ses.elapsed); el.classList.remove("low"); }
+}
+function renderTest(){
+  var ses=state.session; if(!ses) return;
+  var q=ses.questions[ses.idx];
+  var total=ses.questions.length;
+  var ans=ses.answers[ses.idx];
+  var answered=ans!==undefined&&ans!==null;
+  var opts=qt(q,"opts");
+  var html="";
+  html+='<div class="test-top"><button class="linkbtn" data-action="test-exit">'+esc(T("exit_test"))+'</button>'
+    +'<span class="chip">'+esc(catName(q.cat))+'</span>'
+    +'<button class="linkbtn" data-action="test-flag">'+(ses.flagged[ses.idx]?T("unflag"):T("flag"))+'</button></div>';
+  html+='<div class="progress"><span style="width:'+Math.round(ses.idx/total*100)+'%"></span></div>';
+  html+='<div class="qmeta"><span>'+esc(T("question_word"))+' '+(ses.idx+1)+' '+esc(T("of_word"))+' '+total+'</span>'
+    +'<span class="timer" id="timerVal">--:--</span></div>';
+  html+='<div class="diff">'+diffLabel(q.diff)+'</div>';
+  html+='<h2 class="stem">'+esc(qt(q,"q"))+'</h2>';
+  for(var i=0;i<opts.length;i++){
+    var cls="option";
+    if(answered){ cls+=" disabled"; if(i===q.ans) cls+=" correct"; else if(i===ans) cls+=" wrong"; }
+    html+='<button class="'+cls+'" data-action="test-answer" data-i="'+i+'" '+(answered?"disabled":"")+'>'
+      +'<span class="key">'+String.fromCharCode(65+i)+'</span><span>'+esc(opts[i])+'</span></button>';
+  }
+  if(answered){
+    html+='<div class="explain"><div class="expl-head '+(ans===q.ans?"ok":"bad")+'">'
+      +esc(ans===q.ans?T("correct_word"):T("incorrect_word"))+'</div>'
+      +'<p>'+esc(qt(q,"why"))+'</p>'
+      +'<p class="note">'+esc(T("reference_label"))+': '+esc(q.ref)+'</p>'
+      +'<button class="btn btn-primary" data-action="'+(ses.idx+1<total?"test-next":"test-finish")+'">'
+      +esc(ses.idx+1<total?T("next"):T("finish"))+'</button></div>';
+  }
+  document.getElementById("testWrap").innerHTML=html;
+  updateTimerEl();
+}
+function finishSession(){
+  var ses=state.session; if(!ses||ses.finished) return;
+  ses.finished=true;
+  if(ses.interval) clearInterval(ses.interval);
+  var correct=0;
+  for(var i=0;i<ses.questions.length;i++){ if(ses.answers[i]===ses.questions[i].ans) correct++; }
+  ses.correct=correct;
+  ses.score=Math.round(correct/ses.questions.length*100);
+  ses.pass=correct>=Math.ceil(0.85*ses.questions.length);
+  ses.end=Date.now();
+  var p=state.progress;
+  p.answered=(p.answered||0)+ses.questions.length;
+  p.correct=(p.correct||0)+correct;
+  p.attempts=(p.attempts||0)+1;
+  p.bestScore=Math.max(p.bestScore||0,ses.score);
+  p.byCat=p.byCat||{};
+  for(var j=0;j<ses.questions.length;j++){
+    var c=ses.questions[j].cat;
+    p.byCat[c]=p.byCat[c]||{answered:0,correct:0};
+    p.byCat[c].answered++;
+    if(ses.answers[j]===ses.questions[j].ans) p.byCat[c].correct++;
+  }
+  saveProgress(p);
+  show("results");
+}
+function renderResults(){
+  var ses=state.session; if(!ses) return;
+  var total=ses.questions.length;
+  var color=ses.pass?"var(--green)":"var(--red)";
+  var html="";
+  html+='<div class="card center"><div class="score-ring" style="background:conic-gradient('+color+' '+ses.score+'%, var(--surface2) 0)">'
+    +'<div class="inner"><div class="score-num">'+ses.score+'%</div>'
+    +'<div class="score-lbl">'+esc(T("correct_label"))+' '+ses.correct+'/'+total+'</div></div></div>'
+    +'<h2 style="color:'+(ses.pass?"var(--green)":"var(--red)")+'">'+esc(ses.pass?T("passed"):T("not_passed"))+'</h2>'
+    +'<p class="note">'+esc(T("pass_mark"))+': '+Math.ceil(0.85*total)+'/'+total+' • '
+    +esc(T("time_used"))+': '+fmtTime(Math.round((ses.end-ses.start)/1000))+'</p></div>';
+  html+='<div class="card"><h3>'+esc(T("category"))+'</h3>';
+  var cats={};
+  for(var i=0;i<ses.questions.length;i++){
+    var c=ses.questions[i].cat;
+    if(!cats[c]) cats[c]={a:0,c:0};
+    cats[c].a++;
+    if(ses.answers[i]===ses.questions[i].ans) cats[c].c++;
+  }
+  var keys=Object.keys(cats);
+  for(var k=0;k<keys.length;k++){
+    var d=cats[keys[k]], pct=Math.round(d.c/d.a*100);
+    html+='<div class="bar-row"><span class="bar-name">'+esc(catName(keys[k]))+'</span>'
+      +'<span class="bar"><span style="width:'+pct+'%"></span></span>'
+      +'<span class="bar-val">'+d.c+'/'+d.a+'</span></div>';
+  }
+  html+='</div>';
+  html+='<div class="btn-row"><button class="btn btn-primary" data-action="try-again">'+esc(T("try_again"))+'</button>'
+    +'<button class="btn btn-ghost" data-action="nav-home">'+esc(T("home"))+'</button></div>';
+  html+='<div class="card"><h3>'+esc(T("review_answers"))+'</h3>';
+  for(var m=0;m<ses.questions.length;m++){
+    var q=ses.questions[m], a=ses.answers[m], ok=a===q.ans, opts=qt(q,"opts");
+    html+='<div class="review-item '+(ok?"ok":"bad")+'">'
+      +'<div class="review-q">'+(m+1)+'. '+esc(qt(q,"q"))+'</div>'
+      +'<div class="review-line">'+esc(T("review_yours"))+': '+(a==null?"—":esc(opts[a]))+'</div>';
+    if(!ok) html+='<div class="review-line">'+esc(T("review_correct"))+': '+esc(opts[q.ans])+'</div>';
+    html+='<div class="review-why">'+esc(qt(q,"why"))+'</div></div>';
+  }
+  html+='</div>';
+  document.getElementById("resultsWrap").innerHTML=html;
+  window.scrollTo(0,0);
+}
+
+/* ---------- topics ---------- */
+function renderTopics(){
+  var html='<div class="card"><h2>'+esc(T("topics"))+'</h2><p class="note">'+esc(T("start_topic"))+'</p></div>';
+  var cats=Object.keys(CATS);
+  for(var i=0;i<cats.length;i++){
+    var c=cats[i];
+    var list=state.bank.filter(function(q){ return q.cat===c; });
+    var p=state.progress.byCat&&state.progress.byCat[c];
+    var acc=p&&p.answered?Math.round(p.correct/p.answered*100):null;
+    html+='<div class="card topic"><div><div class="topic-name">'+esc(catName(c))+'</div>'
+      +'<div class="note">'+list.length+' '+esc(T("questions"))
+      +(acc!=null?' • '+acc+'%':'')+'</div></div>'
+      +'<button class="btn btn-ghost btn-sm" data-action="start-topic" data-cat="'+c+'">'+esc(T("practice"))+'</button></div>';
+  }
+  document.getElementById("topicsWrap").innerHTML=html;
+}
+
+/* ---------- hazard demo (own CGI clip) ---------- */
+/* ---------- actions ---------- */
+function handleAction(action,el){
+  if(action.indexOf("nav-")===0){ show(action.slice(4)); return; }
+  if(action==="setup-len"){ state.setup.len=+el.getAttribute("data-len"); renderSetup(); return; }
+  if(action==="setup-cat"){ state.setup.cat=el.getAttribute("data-cat"); renderSetup(); return; }
+  if(action==="setup-timer"){ state.setup.timer=el.getAttribute("data-t")==="1"; renderSetup(); return; }
+  if(action==="start-mock"){ startSession("mock"); return; }
+  if(action==="start-topic"){ startSession("practice",el.getAttribute("data-cat")); return; }
+  if(action==="test-answer"){
+    var ses=state.session; if(!ses||ses.locked) return;
+    ses.answers[ses.idx]=+el.getAttribute("data-i");
+    ses.locked=true;
+    renderTest();
+    return;
+  }
+  if(action==="test-next"){ var s2=state.session; if(!s2) return; s2.idx++; s2.locked=false; renderTest(); window.scrollTo(0,0); return; }
+  if(action==="test-finish"){ finishSession(); return; }
+  if(action==="test-flag"){ var s3=state.session; if(!s3) return; s3.flagged[s3.idx]=!s3.flagged[s3.idx]; renderTest(); return; }
+  if(action==="test-exit"){
+    var s4=state.session;
+    if(s4&&!s4.finished&&!window.confirm(T("confirm_exit"))) return;
+    if(s4&&s4.interval) clearInterval(s4.interval);
+    state.session=null;
+    show("home");
+    return;
+  }
+  if(action==="try-again"){ show(state.session&&state.session.mode==="practice"?"topics":"setup"); return; }
+  if(action==="install-app"){
+    if(deferredInstall){
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function(){
+        deferredInstall=null;
+        var b=document.getElementById("installBtn"); if(b) b.style.display="none";
+      });
+    }
+    return;
+  }
+  if(action==="reset-progress"){
+    if(window.confirm(T("confirm_exit")+" / "+T("progress_reset_done"))){}
+    state.progress={answered:0,correct:0,bestScore:0,attempts:0,byCat:{}};
+    saveProgress();
+    toast(T("progress_reset_done"));
+    renderBank();
+    return;
+  }
+}
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-action]"):null;
+  if(!el) return;
+  handleAction(el.getAttribute("data-action"),el);
+});
+document.addEventListener("change",function(e){
+
+
+});
+
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); deferredInstall=e;
+  var b=document.getElementById("installBtn"); if(b) b.style.display="block";
+});
+
+applyDir();
+renderNav();
+show("home");
+})();
+</script>
+<script>
+if("serviceWorker" in navigator && (location.protocol==="http:"||location.protocol==="https:")){
+  window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>

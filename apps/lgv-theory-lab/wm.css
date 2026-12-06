@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Wander Media dark premium theme — LGV Theory Lab
+   --------------------------------------------------------------------------
+   Applied AFTER index.html's inline stylesheet. It overrides tokens and a
+   handful of surfaces only; the engine, layout and behaviour are untouched.
+   Tokens follow the Wander Media design system.
+   ========================================================================== */
+
+:root{
+  --bg:#090d16;
+  --surface:#111827;
+  --surface2:#182235;
+  --ink:#f8fafc;
+  --muted:#94a3b8;
+  --border:#24324b;
+
+  --accent:#38bdf8;
+  --accent-strong:#22d3ee;
+  --accent-soft:rgba(56,189,248,.14);
+
+  --amber:#f59e0b;
+  --amber-soft:rgba(245,158,11,.13);
+  --amber-border:rgba(245,158,11,.42);
+
+  --red:#fb7185;
+  --red-soft:rgba(244,63,94,.14);
+  --green:#34d399;
+  --green-soft:rgba(16,185,129,.15);
+
+  --deep:#060911;
+  --on-accent:#060911;
+}
+
+html{color-scheme:dark}
+
+body{background:var(--bg)}
+
+::selection{background:rgba(56,189,248,.32);color:#fff}
+
+/* ---- brand ------------------------------------------------------------- */
+.brand{gap:11px}
+.brand-mark{
+  background:linear-gradient(135deg,#22d3ee 0%,#38bdf8 48%,#2563eb 100%);
+  color:var(--on-accent);
+  box-shadow:0 0 0 1px rgba(56,189,248,.35),0 6px 18px -10px rgba(56,189,248,.9);
+}
+.brand-text{display:flex;flex-direction:column;gap:1px;line-height:1.15;min-width:0}
+.brand-over{
+  font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#brandName{font-size:15px;font-weight:700;white-space:nowrap}
+
+/* ---- surfaces ---------------------------------------------------------- */
+.topbar{background:var(--surface)}
+.card{background:var(--surface);border-color:var(--border)}
+.bottomnav{background:rgba(9,13,22,.96);border-top:1px solid var(--border);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang-btn{background:var(--surface2);border-color:var(--border);color:var(--ink)}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---- action / state colours need dark text on the bright accents ------- */
+.btn-primary{background:var(--accent);color:var(--on-accent);font-weight:700}
+.btn-primary:hover{background:var(--accent-strong);color:var(--on-accent)}
+.seg button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.option.correct .key{background:var(--green);color:#04140c}
+.option.wrong .key{background:var(--red);color:#2a0710}
+
+/* ---- legal / amber note ------------------------------------------------ */
+.legal{
+  background:var(--amber-soft);
+  border:1px solid var(--amber-border);
+  color:#fcd34d;
+}
+.legal strong{color:#fde68a}
+
+/* ---- toast was white-on-white once --ink became light ------------------ */
+.toast{
+  background:var(--surface2);
+  color:var(--ink);
+  border:1px solid var(--border);
+  box-shadow:0 12px 32px -14px rgba(0,0,0,.9);
+}
+
+/* ---- focus ------------------------------------------------------------- */
+.btn:focus-visible,
+.linkbtn:focus-visible,
+.bottomnav button:focus-visible,
+.lang-btn:focus-visible,
+.seg button:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+/* ---- scrollbars -------------------------------------------------------- */
+*{scrollbar-color:#33486b transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:#33486b;border-radius:999px;border:2px solid var(--bg)}
+*::-webkit-scrollbar-track{background:transparent}
+
+/* ---- hazard demo: the CGI clip keeps its own sky, but the frame sits
+       on the dark ground now -------------------------------------------- */
+canvas{background:#0b1220}
+.haz-window{background:rgba(245,158,11,.75)}
+
+@media (prefers-reduced-motion:no-preference){
+  .screen.active{animation-duration:.16s}
+}

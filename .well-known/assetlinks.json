@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wandermedia.lgvtheorylab",
+      "sha256_cert_fingerprints": [
+        "9B:83:3D:0A:2E:74:79:A5:A6:57:CC:EB:86:96:E3:F0:F0:E1:93:96:F3:5C:8F:08:58:92:AC:3C:5C:CD:84:64",
+        "C5:1C:03:FD:55:E3:C9:82:50:FD:D6:70:EB:78:10:4C:EC:A6:B1:EA:22:51:6B:CF:0B:3D:2E:A8:77:9E:4D:C7",
+        "48:9C:29:25:29:C9:2B:E9:CF:DE:08:3C:12:09:1E:67:15:CB:54:9F:3F:E3:57:CE:DA:D1:36:3B:4D:01:71:D5"
+      ]
+    }
+  }
+]
