@@ -9,3 +9,6 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   # HSTS: only enforce if you're 100% on HTTPS (Netlify does this by default)
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+/apps/lgv-theory-lab/manifest.webmanifest
+  Content-Type: application/manifest+json
