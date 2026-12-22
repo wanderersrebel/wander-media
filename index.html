@@ -384,17 +384,17 @@
       <p class="form-note">Prefer to type it out? Drop the details below and it lands straight in my inbox.</p>
       <form name="inquiry" method="POST" action="https://formspree.io/f/xnpqnorj" style="margin-top:18px;max-width:560px;position:relative">
         <input type="hidden" name="_subject" value="New enquiry from wander_media site" />
-        <input type="hidden" name="_next" value="https://wanderersrebel.github.io/wander-media/#inquiry" />
-        <label class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">Name</label>
-        <input name="name" type="text" placeholder="Your name" required style="width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px 14px;font-family:inherit;margin-bottom:14px" />
-        <label class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">Email</label>
-        <input name="email" type="email" placeholder="you@brand.com" required style="width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px 14px;font-family:inherit;margin-bottom:14px" />
-        <label class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">What do you need?</label>
-        <textarea name="message" placeholder="Brand, platforms, goals, rough budget…" style="width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px 14px;font-family:inherit;min-height:110px;resize:vertical"></textarea>
+        <input type="hidden" name="_next" value="https://wandermediahq.netlify.app/#inquiry" />
+        <label for="inquiry-name" class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">Name</label>
+        <input id="inquiry-name" name="name" type="text" placeholder="Your name" required style="width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px 14px;font-family:inherit;margin-bottom:14px" />
+        <label for="inquiry-email" class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">Email</label>
+        <input id="inquiry-email" name="email" type="email" placeholder="you@brand.com" required style="width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px 14px;font-family:inherit;margin-bottom:14px" />
+        <label for="inquiry-message" class="muted" style="font-size:.85rem;display:block;margin-bottom:6px">What do you need?</label>
+        <textarea id="inquiry-message" name="message" placeholder="Brand, platforms, goals, rough budget…" style="width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px 14px;font-family:inherit;min-height:110px;resize:vertical"></textarea>
         <p style="margin-top:14px"><button type="submit" class="btn btn-p">Send enquiry</button></p>
       </form>
-      <p class="form-note">Enquiries email you free via Formspree. Replace REPLACE_WITH_YOUR_ID in the form action with your Formspree form ID (formspree.io → create form → copy the /f/... part). Or switch the host to Netlify and the form works as-is.</p>
-      <p class="form-note" style="margin-top:8px">Your enquiry goes directly to wander_media by email via Formspree. It is not shared with third parties.</p>
+      <p class="form-note">Enquiries are submitted through Formspree and delivered to Wander Media.</p>
+      <p class="form-note" style="margin-top:8px">Your enquiry goes directly to wander_media by email via Formspree. Formspree processes the submission to deliver your enquiry.</p>
     </div>
   </div>
 </section>
@@ -410,9 +410,10 @@
     </div>
     <div class="uploader-legal">
       <p>The Wander Media uploader helps authorised channel operators check their connected YouTube channel and publish videos for Mimi &amp; Friends TV UK, WanderHouse Tribe and Wanderers Rebel Travel.</p>
+      <p>WanderHouse Special Edition (Google application name: Special Edition key) is a separate authorised publishing application that uses YouTube Data API v3 to identify the connected channel and upload approved videos to YouTube.</p>
       <nav class="socials" aria-label="Uploader legal information">
-        <a href="/privacy.html">Uploader Privacy Policy</a>
-        <a href="/terms.html">Uploader Terms of Service</a>
+        <a href="https://wandermediahq.netlify.app/privacy.html">Uploader Privacy Policy</a>
+        <a href="https://wandermediahq.netlify.app/terms.html">Uploader Terms of Service</a>
       </nav>
     </div>
   </div>
